@@ -174,3 +174,7 @@ distributed here — it is downloaded from OpenAI's servers at build time.
 - **Local bump**: `./scripts/bump-version.sh` (build + verify locally).
 
 For Cachix on your machine: `cachix use codex-flake` and add substituter if desired.
+
+## License
+
+Licensed under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`).
