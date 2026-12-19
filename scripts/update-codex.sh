@@ -29,8 +29,11 @@ fi
 # Debian control metadata from the downloaded artifact so version and hash stay
 # paired. nix-prefetch-url has already cached the bytes in the Nix store.
 store_path="$(nix-prefetch-url "$DEB_URL" --print-path | tail -n1)"
-command -v dpkg-deb >/dev/null || die "dpkg-deb is required to read package metadata."
-new_version="$(dpkg-deb -f "$store_path" Version | sed 's/-[^-]*$//')"
+if command -v dpkg-deb >/dev/null 2>&1; then
+  new_version="$(dpkg-deb -f "$store_path" Version | sed 's/-[^-]*$//')"
+else
+  new_version="$(nix shell nixpkgs#dpkg -c dpkg-deb -f "$store_path" Version | sed 's/-[^-]*$//')"
+fi
 [[ "$new_version" =~ ^[0-9]+([.][0-9A-Za-z+~:-]+)*$ ]] || die "Could not read a valid Debian package version (got '$new_version')."
 
 sed -i \
