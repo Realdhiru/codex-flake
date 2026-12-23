@@ -7,11 +7,11 @@
 }:
 
 let
-  version = "26.1218.42203";
+  version = "26.1218.51550";
 
   src = fetchurl {
     url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_amd64.deb";
-    sha256 = "0jqcafd6pfimplbpi91hz9ajihzgvxpybnridm7v3f3818fv5pyl";
+    sha256 = "00a28h09m29nsgzl3jb97v9f3mdypvqwbwvva3sp2z2fz2cn68yb";
   };
 
   unpacked = stdenv.mkDerivation {
